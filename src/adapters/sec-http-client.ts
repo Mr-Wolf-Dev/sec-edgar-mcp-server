@@ -18,7 +18,7 @@ const DEFAULT_TICKERS_URL = 'https://www.sec.gov/files/company_tickers.json';
 const DEFAULT_DATA_BASE_URL = 'https://data.sec.gov';
 
 const SEC_HEADERS = {
-  'User-Agent': 'MrWolfResearch/1.0 (contact@mrwolf.dev)',
+  'User-Agent': 'MrWolfResearch/1.0 (mrwolfdev@proton.me)',
   Accept: 'application/json',
 };
 
