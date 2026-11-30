@@ -2,37 +2,56 @@
   "title": "SEC EDGAR Filings & Financials Monitor + MCP Input",
   "type": "object",
   "schemaVersion": 1,
+  "description": "Fetch official SEC EDGAR filings by stock ticker or CIK, filtered by form type and filing date. No API key needed.",
   "properties": {
     "tickersOrCiks": {
       "title": "Tickers or CIK Numbers",
       "type": "array",
       "description": "List of US stock ticker symbols (e.g. AAPL, NVDA, MSFT) or 10-digit SEC CIK numbers.",
       "editor": "stringList",
-      "prefill": ["AAPL", "NVDA"],
-      "default": []
+      "prefill": [
+        "AAPL",
+        "NVDA"
+      ],
+      "default": [
+        "AAPL"
+      ]
     },
     "forms": {
       "title": "SEC Form Types",
       "type": "array",
       "description": "Filter by SEC form types (e.g. 10-K, 10-Q, 8-K, 4, S-1).",
       "editor": "stringList",
-      "prefill": ["10-K", "10-Q", "8-K"],
-      "default": []
+      "prefill": [
+        "10-K",
+        "10-Q",
+        "8-K"
+      ],
+      "default": [
+        "10-K",
+        "10-Q",
+        "8-K"
+      ]
     },
     "filedAfter": {
       "title": "Filed After (YYYY-MM-DD)",
       "type": "string",
       "description": "Only include filings submitted on or after this ISO date (YYYY-MM-DD).",
-      "editor": "textfield"
+      "sectionCaption": "Filing date range",
+      "sectionDescription": "Optional. Leave empty to get the most recent filings.",
+      "editor": "datepicker",
+      "dateType": "absolute"
     },
     "filedBefore": {
       "title": "Filed Before (YYYY-MM-DD)",
       "type": "string",
       "description": "Only include filings submitted on or before this ISO date (YYYY-MM-DD).",
-      "editor": "textfield"
+      "editor": "datepicker",
+      "dateType": "absolute"
     },
     "maxItems": {
       "title": "Maximum Filings",
+      "sectionCaption": "Limits",
       "type": "integer",
       "description": "Maximum number of normalized filings to return (1–1000).",
       "minimum": 1,

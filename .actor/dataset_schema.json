@@ -33,6 +33,7 @@
   "views": {
     "overview": {
       "title": "SEC Filings Overview",
+      "description": "One row per SEC filing, newest first: ticker, company, form type, filing and period dates, description and a direct link to the primary document.",
       "transformation": {
         "fields": [
           "ticker",
